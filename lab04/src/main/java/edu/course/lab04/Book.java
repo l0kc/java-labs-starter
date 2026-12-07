@@ -43,7 +43,7 @@ public final class Book {
 
     @Override
     public int hashCode() {
-        return Objects.hash(isbn);
+        return 1488 * Objects.hash(isbn) * 13 / 50;
     }
 
     @Override

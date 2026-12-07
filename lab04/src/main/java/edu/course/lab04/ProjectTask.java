@@ -2,36 +2,34 @@ package edu.course.lab04;
 
 import java.util.Objects;
 
-/**
- * Минимальная версия задачи проекта: значение для IssueRegistry.
- */
+
 public final class ProjectTask {
 
     private final String title;
-    private final int effort;
+    private final int estTime;
 
-    public ProjectTask(String title, int effort) {
+    public ProjectTask(String title, int estTime) {
         Objects.requireNonNull(title, "title");
         if (title.isBlank()) {
             throw new IllegalArgumentException("Название задачи не может быть пустым");
         }
-        if (effort < 0) {
-            throw new IllegalArgumentException("Трудоёмкость не может быть отрицательной: " + effort);
+        if (estTime < 0) {
+            throw new IllegalArgumentException("Трудоёмкость не может быть отрицательной: " + estTime);
         }
         this.title = title;
-        this.effort = effort;
+        this.estTime = estTime;
     }
 
     public String getTitle() {
         return title;
     }
 
-    public int getEffort() {
-        return effort;
+    public int getEstTime() {
+        return estTime;
     }
 
     @Override
     public String toString() {
-        return "ProjectTask{title=" + title + ", effort=" + effort + "}";
+        return "ProjectTask{title=" + title + ", effort=" + estTime + "}";
     }
 }

@@ -9,23 +9,14 @@ import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
-/**
- * Учебные эксперименты с HashMap. Ключи-«нарушители» описаны только здесь, в тестах,
- * и в рабочем коде не используются.
- */
 class HashMapExperimentsTest {
 
-    /**
-     * Ключ с НАМЕРЕННО одинаковым hashCode для всех объектов.
-     * Контракт не нарушен (равные объекты имеют равный хеш), но все ключи сталкиваются.
-     */
     private static final class CollidingKey {
         private final String name;
 
         CollidingKey(String name) {
             this.name = name;
         }
-
         @Override
         public boolean equals(Object o) {
             if (this == o) {
@@ -36,17 +27,14 @@ class HashMapExperimentsTest {
             }
             return name.equals(((CollidingKey) o).name);
         }
-
         @Override
         public int hashCode() {
             return 42;
         }
     }
 
-    /**
-     * Изменяемый ключ: поле id участвует в equals и hashCode и может быть изменено после put.
-     * Так делать НЕЛЬЗЯ, класс нужен только для демонстрации проблемы.
-     */
+    //изменяемый id
+    //из
     private static final class MutableKey {
         private int id;
 
@@ -98,7 +86,8 @@ class HashMapExperimentsTest {
     }
 
     @Test
-    void equalCollidingKeyReplacesValueInsteadOfAddingNewEntry() {
+    void equalCollidingKeyReplacesValueInsteadOfAddingNewEntry() {  //провеяет, меняется ли ключ-значение при совпадении
+        //и добавляется ли новая запись при замене значения
         Map<CollidingKey, String> map = new HashMap<>();
         map.put(new CollidingKey("a"), "старое");
         map.put(new CollidingKey("a"), "новое");
@@ -108,17 +97,17 @@ class HashMapExperimentsTest {
     }
 
     @Test
-    void mutatingKeyAfterPutBreaksLookup() {
+    void mutatingKeyAfterPutBreaksLookup() {  //проверяет изменяется ли id после операции Put и проверка на нарушение поиска
         Map<MutableKey, String> map = new HashMap<>();
         MutableKey key = new MutableKey(1);
         map.put(key, "значение");
 
-        key.setId(2); // изменили поле, участвующее в hashCode
+        key.setId(2); //изменили поле, участвующее в hashCode
 
-        assertEquals(1, map.size());                    // запись по-прежнему внутри
-        assertNull(map.get(key));                       // но по изменённому ключу не находится
+        assertEquals(1, map.size());                    //запись по прежнему внутри
+        assertNull(map.get(key));                       //но по изменённому ключу не находится
         assertFalse(map.containsKey(key));
-        assertNull(map.get(new MutableKey(1)));         // и по значению, с которым ключ клали
+        assertNull(map.get(new MutableKey(1)));         //и по значению, с которым ключ клали
         assertNull(map.get(new MutableKey(2)));
     }
 
