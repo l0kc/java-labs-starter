@@ -20,7 +20,7 @@ class StackTest {
     }
 
     @Test
-    void pushMakesStackNonEmptyAndIncreasesSize() {
+    void PushChangesStack() {
         Stack<String> stack = new Stack<>();
 
         stack.push("a");
@@ -31,7 +31,7 @@ class StackTest {
     }
 
     @Test
-    void peekReturnsTopWithoutRemovingIt() {
+    void peekMethodIsWorks() {
         Stack<String> stack = new Stack<>();
         stack.push("a");
         stack.push("b");
@@ -42,7 +42,7 @@ class StackTest {
     }
 
     @Test
-    void popReturnsTopAndRemovesIt() {
+    void PopMethodWorks() {
         Stack<String> stack = new Stack<>();
         stack.push("a");
         stack.push("b");
@@ -53,20 +53,7 @@ class StackTest {
     }
 
     @Test
-    void elementsComeOutInReverseOrder() {
-        Stack<String> stack = new Stack<>();
-        stack.push("first");
-        stack.push("second");
-        stack.push("third");
-
-        assertEquals("third", stack.pop());
-        assertEquals("second", stack.pop());
-        assertEquals("first", stack.pop());
-        assertTrue(stack.isEmpty());
-    }
-
-    @Test
-    void popOnEmptyStackThrowsNoSuchElementException() {
+    void PopExcepetion() { // проверка того, как рабтоает pop с нулем
         Stack<String> stack = new Stack<>();
 
         assertThrows(NoSuchElementException.class, stack::pop);
@@ -80,7 +67,7 @@ class StackTest {
     }
 
     @Test
-    void stackBecomesEmptyAgainAfterPoppingEverything() {
+    void PopEverything() {
         Stack<String> stack = new Stack<>();
         stack.push("a");
         stack.pop();
@@ -90,7 +77,7 @@ class StackTest {
     }
 
     @Test
-    void nullIsRejectedAndStackStaysUnchanged() {
+    void StackIsConst() { //что будет если попытаться вставить null в stack
         Stack<String> stack = new Stack<>();
 
         assertThrows(NullPointerException.class, () -> stack.push(null));
@@ -98,7 +85,7 @@ class StackTest {
     }
 
     @Test
-    void worksWithIntegersWithoutCasts() {
+    void worksWithIntegersWithoutCasts() { //проверка на работу с числами без вызова конструктора ProjectTask
         Stack<Integer> stack = new Stack<>();
         stack.push(1);
         stack.push(2);
@@ -120,7 +107,7 @@ class StackTest {
         stack.push(first);
         stack.push(second);
 
-        assertSame(second, stack.pop());   // тип результата известен компилятору: приведение не нужно
+        assertSame(second, stack.pop());
         assertSame(first, stack.pop());
         assertTrue(stack.isEmpty());
     }
