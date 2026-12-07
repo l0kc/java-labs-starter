@@ -4,18 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-/**
- * Параметр типа переносит проверку типов на этап компиляции.
- *
- * <p>Эта строка НЕ компилируется, поэтому она оставлена только в комментарии:
- * <pre>
- *     Box&lt;String&gt; box = new Box&lt;&gt;(42);   // ошибка: int нельзя передать в Box&lt;String&gt;
- * </pre>
- */
 class BoxTest {
-
+    //Box со строчками
     @Test
-    void stringBoxStoresAndReplacesValue() {
+    void BoxStoresAndReplacesValue() {//Box со строкой сохраняет и перезаписывает значение
         Box<String> box = new Box<>("привет");
         assertEquals("привет", box.get());
 
@@ -24,14 +16,14 @@ class BoxTest {
     }
 
     @Test
-    void stringBoxReturnsStringWithoutCast() {
+    void BoxWithoutCast() {//Box со строкой возвращает String без приведения типов
         Box<String> box = new Box<>("abc");
         String text = box.get(); // приведение типа не нужно
         assertEquals(3, text.length());
     }
-
+    //Box с чиселками
     @Test
-    void integerBoxStoresAndReplacesValue() {
+    void BoxSandRValues() {//Box с числом сохраняет и перезаписывает значение
         Box<Integer> box = new Box<>(10);
         int first = box.get();
         assertEquals(10, first);
@@ -42,7 +34,7 @@ class BoxTest {
     }
 
     @Test
-    void integerBoxValueCanBeUsedInArithmeticWithoutCast() {
+    void BoxValuesInMath() {//число из Box можно использовать в арифметике без приведения типов
         Box<Integer> box = new Box<>(41);
         int result = box.get() + 1;
         assertEquals(42, result);

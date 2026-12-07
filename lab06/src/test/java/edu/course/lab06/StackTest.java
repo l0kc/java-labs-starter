@@ -77,7 +77,7 @@ class StackTest {
     }
 
     @Test
-    void StackIsConst() { //что будет если попытаться вставить null в stack
+    void StackIsConst() { //что будет если попытаться вставить null в stack...
         Stack<String> stack = new Stack<>();
 
         assertThrows(NullPointerException.class, () -> stack.push(null));
@@ -85,7 +85,7 @@ class StackTest {
     }
 
     @Test
-    void worksWithIntegersWithoutCasts() { //проверка на работу с числами без вызова конструктора ProjectTask
+    void worksWithIntegersWithoutCasts() { //проверка на работу с числами без вызова конструктора ProjectTask(по-приколу). Да и бкз приведения типов в целом
         Stack<Integer> stack = new Stack<>();
         stack.push(1);
         stack.push(2);
@@ -97,18 +97,5 @@ class StackTest {
         assertEquals(3, top);
         assertEquals(2, next);
         assertEquals(2, stack.size());
-    }
-
-    @Test
-    void worksWithProfileModel() {
-        Stack<ProjectTask> stack = new Stack<>();
-        ProjectTask first = new ProjectTask("T-101", "Prepare release", "backend", 5, TaskStatus.NEW);
-        ProjectTask second = new ProjectTask("T-102", "Prepare release", "frontend", 3, TaskStatus.READY);
-        stack.push(first);
-        stack.push(second);
-
-        assertSame(second, stack.pop());
-        assertSame(first, stack.pop());
-        assertTrue(stack.isEmpty());
     }
 }

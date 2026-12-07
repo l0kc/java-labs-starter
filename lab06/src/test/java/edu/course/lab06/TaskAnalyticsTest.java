@@ -19,13 +19,13 @@ class TaskAnalyticsTest {
         return new ProjectTask(id, "Prepare release", group, estimatedHours, status);
     }
 
-    // Шесть элементов: статусы NEW x2, READY x3, CLOSED x1; значения estimatedHours 5, 3, 8, 2, 5, 1
+    // Шесть элементов: статусы NEW - 2, READY - 3, CLOSED - 1
     private static List<ProjectTask> goGGolmoGGol() {
         List<ProjectTask> items = new ArrayList<>();
         items.add(item("T-101", "backend", 5, TaskStatus.NEW));
         items.add(item("T-102", "frontend", 3, TaskStatus.READY));
         items.add(item("T-103", "backend", 8, TaskStatus.READY));
-        items.add(item("T-104", "qa", 2, TaskStatus.NEW));
+        items.add(item("T-104", "q&a", 2, TaskStatus.NEW));
         items.add(item("T-105", "frontend", 5, TaskStatus.READY));
         items.add(item("T-106", "backend", 1, TaskStatus.CLOSED));
         return items;
