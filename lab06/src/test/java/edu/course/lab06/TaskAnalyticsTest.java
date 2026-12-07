@@ -19,15 +19,15 @@ class TaskAnalyticsTest {
         return new ProjectTask(id, "Prepare release", group, estimatedHours, status);
     }
 
-    /** Шесть элементов: статусы NEW x2, READY x3, DONE x1; значения estimatedHours 5, 3, 8, 2, 5, 1. */
-    private static List<ProjectTask> fixture() {
+    // Шесть элементов: статусы NEW x2, READY x3, CLOSED x1; значения estimatedHours 5, 3, 8, 2, 5, 1
+    private static List<ProjectTask> goGGolmoGGol() {
         List<ProjectTask> items = new ArrayList<>();
         items.add(item("T-101", "backend", 5, TaskStatus.NEW));
         items.add(item("T-102", "frontend", 3, TaskStatus.READY));
         items.add(item("T-103", "backend", 8, TaskStatus.READY));
         items.add(item("T-104", "qa", 2, TaskStatus.NEW));
         items.add(item("T-105", "frontend", 5, TaskStatus.READY));
-        items.add(item("T-106", "backend", 1, TaskStatus.DONE));
+        items.add(item("T-106", "backend", 1, TaskStatus.CLOSED));
         return items;
     }
 
@@ -43,15 +43,15 @@ class TaskAnalyticsTest {
         return result;
     }
 
-    // ---------- подсчёт по статусам (Map) ----------
+    //подсчёт по статусам (Map)
 
     @Test
     void countsItemsByStatus() {
-        Map<TaskStatus, Integer> counts = TaskAnalytics.countByStatus(fixture());
+        Map<TaskStatus, Integer> counts = TaskAnalytics.countByStatus(goGGolmoGGol());
 
         assertEquals(2, countOf(counts, TaskStatus.NEW));
         assertEquals(3, countOf(counts, TaskStatus.READY));
-        assertEquals(1, countOf(counts, TaskStatus.DONE));
+        assertEquals(1, countOf(counts, TaskStatus.CLOSED));
         assertEquals(3, counts.size());
     }
 
@@ -68,9 +68,9 @@ class TaskAnalyticsTest {
 
     @Test
     void countByStatusKeepsEnumDeclarationOrder() {
-        Map<TaskStatus, Integer> counts = TaskAnalytics.countByStatus(fixture());
+        Map<TaskStatus, Integer> counts = TaskAnalytics.countByStatus(goGGolmoGGol());
 
-        assertEquals(List.of(TaskStatus.NEW, TaskStatus.READY, TaskStatus.DONE),
+        assertEquals(List.of(TaskStatus.NEW, TaskStatus.READY, TaskStatus.CLOSED),
                 new ArrayList<>(counts.keySet()));
     }
 
@@ -79,11 +79,11 @@ class TaskAnalyticsTest {
         assertTrue(TaskAnalytics.countByStatus(new ArrayList<>()).isEmpty());
     }
 
-    // ---------- уникальные значения (Set) ----------
+    //уникальные значения (Set) 
 
     @Test
     void duplicatesAreCollapsed() {
-        Set<String> unique = TaskAnalytics.uniqueCategories(fixture());
+        Set<String> unique = TaskAnalytics.uniqueCategories(goGGolmoGGol());
 
         assertEquals(3, unique.size());
         assertTrue(unique.contains("backend"));
@@ -93,7 +93,7 @@ class TaskAnalyticsTest {
 
     @Test
     void uniqueValuesAreInAlphabeticalOrderRegardlessOfInputOrder() {
-        List<ProjectTask> items = fixture();
+        List<ProjectTask> items = goGGolmoGGol();
         Collections.reverse(items);
 
         Set<String> unique = TaskAnalytics.uniqueCategories(items);
@@ -106,11 +106,11 @@ class TaskAnalyticsTest {
         assertTrue(TaskAnalytics.uniqueCategories(new ArrayList<>()).isEmpty());
     }
 
-    // ---------- сортировка (List + Comparator) ----------
+    //сортировка (List + Comparator)
 
     @Test
     void sortsByValueThenById() {
-        List<ProjectTask> sorted = TaskAnalytics.sortedByEffortAndId(fixture());
+        List<ProjectTask> sorted = TaskAnalytics.sortedByEffortAndId(goGGolmoGGol());
 
         assertEquals(List.of("T-106", "T-104", "T-102", "T-101", "T-105", "T-103"), ids(sorted));
     }
@@ -126,37 +126,35 @@ class TaskAnalyticsTest {
     }
 
     @Test
-    void sortedListIsNewAndSourceIsNotModified() {
-        List<ProjectTask> source = fixture();
-        List<ProjectTask> snapshot = new ArrayList<>(source);
+    void sortedListIsNewAndSourceIsNotModified() { // отсор-ный список - новый, а исходный список - исходный
+        List<ProjectTask> source = goGGolmoGGol();
+        List<ProjectTask> nEw = new ArrayList<>(source);
 
         List<ProjectTask> sorted = TaskAnalytics.sortedByEffortAndId(source);
 
         assertNotSame(source, sorted);
-        assertEquals(snapshot, source);                       // порядок и состав не изменились
+        assertEquals(nEw, source);                       // порядок и состав не изменились
         sorted.clear();
-        assertEquals(snapshot.size(), source.size());         // результат независим от исходного списка
+        assertEquals(nEw.size(), source.size());         // результат независим от исходного списка
     }
-
     @Test
-    void sortingEmptyListGivesEmptyList() {
+    void SortEmptyList() { // при сорт-ке пустого списка, выйдет пустой список(справедбыдло)
         assertTrue(TaskAnalytics.sortedByEffortAndId(new ArrayList<>()).isEmpty());
     }
 
-    // ---------- общие свойства ----------
 
     @Test
-    void noOperationModifiesSourceList() {
-        List<ProjectTask> source = fixture();
-        List<ProjectTask> snapshot = new ArrayList<>(source);
+    void ListIsConst() {
+        List<ProjectTask> source = goGGolmoGGol();
+        List<ProjectTask> tipo_izmeneno = new ArrayList<>(source);
 
         TaskAnalytics.countByStatus(source);
         TaskAnalytics.uniqueCategories(source);
         TaskAnalytics.sortedByEffortAndId(source);
 
-        assertEquals(snapshot, source);
+        assertEquals(tipo_izmeneno, source);
     }
-
+    //прверка на нуль(null)
     @Test
     void nullListIsRejected() {
         assertThrows(NullPointerException.class, () -> TaskAnalytics.countByStatus(null));
