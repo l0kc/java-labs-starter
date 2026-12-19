@@ -10,33 +10,23 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Загрузчик задач проекта из текстового файла в кодировке UTF-8.
- *
- * <p>Формат: разделитель ';', первая строка является заголовком
- * {@code id;title;category;estimatedHours;status}.
- *
- * <p>Два вида ошибок обрабатываются по-разному:
- * <ul>
- *   <li>ошибка источника (файл отсутствует, недоступен, не читается как UTF-8)
- *       приводит к {@link DataLoadingException} с сохранённой причиной;</li>
- *   <li>ошибка записи (число, пустое поле, статус, число столбцов, заголовок)
- *       попадает в {@link LoadResult} и не останавливает чтение остальных строк.</li>
- * </ul>
- */
+ // Загрузчик задач проекта из текстового файла. utf-8
+ // <p>Два вида ошибок обрабатываются по-разному:
+ // ошибка источника (файл отсутствует, недоступен, не читается как UTF-8)
+ // приводит к {@link DataLoadingException} с сохранённой причиной;</li>
+ // ошибка записи состоит из числа, пустого  поля, статуа, числа столбцов, заголовока. Она попадает в LinkedList и не
+ // останавливает чтение остальных строк
 public class TaskFileLoader {
 
     private static final String SEPARATOR = ";";
     private static final String BOM = "\uFEFF";
     private static final String[] EXPECTED_HEADER = {"id", "title", "category", "estimatedHours", "status"};
 
-    /**
-     * @param path путь к файлу
-     * @return корректные объекты и ошибки записей
-     * @throws DataLoadingException если файл нельзя прочитать
-     */
-    public LoadResult load(Path path) {
-        Objects.requireNonNull(path, "path");
+     public LoadResult load(Path path) {
+         // обрабатывает корректные объекты и ошибки записей
+         // выкидывает ошибку типа DataLoadingException, если файл нельзя прочитать
+
+         Objects.requireNonNull(path, "path");
         List<ProjectTask> tasks = new ArrayList<>();
         List<ValidationError> errors = new ArrayList<>();
 
@@ -65,13 +55,11 @@ public class TaskFileLoader {
 
     private static ValidationError checkHeader(String headerLine) {
         if (headerLine == null) {
-            return new ValidationError(1, "header", "Header is missing: the file is empty");
+            return new ValidationError(1, "header", "Header is missing: file is empty");
         }
         String text = headerLine.startsWith(BOM) ? headerLine.substring(BOM.length()) : headerLine;
         if (!Arrays.equals(splitAndStrip(text), EXPECTED_HEADER)) {
-            return new ValidationError(1, "header",
-                    "Expected header '" + String.join(SEPARATOR, EXPECTED_HEADER)
-                            + "' but found '" + text + "'");
+            return new ValidationError(1, "header", "Expected header:" + String.join(SEPARATOR, EXPECTED_HEADER) + "\nbut found:" + text);
         }
         return null;
     }
@@ -85,8 +73,7 @@ public class TaskFileLoader {
         return fields;
     }
 
-    private static void parseRow(String line, int lineNumber,
-                                 List<ProjectTask> tasks, List<ValidationError> errors) {
+    private static void parseRow(String line, int lineNumber, List<ProjectTask> tasks, List<ValidationError> errors) {
         String[] fields = splitAndStrip(line);
         if (fields.length != EXPECTED_HEADER.length) {
             errors.add(new ValidationError(lineNumber, "columns",
@@ -135,8 +122,7 @@ public class TaskFileLoader {
         }
     }
 
-    private static TaskStatus parseStatus(String text, int lineNumber,
-                                          List<ValidationError> rowErrors) {
+    private static TaskStatus parseStatus(String text, int lineNumber, List<ValidationError> rowErrors) {
         if (text.isEmpty()) {
             rowErrors.add(new ValidationError(lineNumber, "status", "must not be empty"));
             return null;

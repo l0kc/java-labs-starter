@@ -2,10 +2,7 @@ package edu.course.lab05;
 
 import java.util.Objects;
 
-/**
- * Ошибка одной записи: номер строки в файле (нумерация с 1), поле и сообщение.
- * Неизменяемый класс.
- */
+ // Ошибка одной записи: номер строки в файле (нумерация с 1), поле и сообщение.
 public final class ValidationError {
 
     private final int lineNumber;
