@@ -2,9 +2,7 @@ package edu.course.lab06;
 
 import java.util.Objects;
 
-/**
- * Задача проекта. Неизменяемый класс, значения проверяются в конструкторе.
- */
+
 public final class ProjectTask {
 
     private final String id;
