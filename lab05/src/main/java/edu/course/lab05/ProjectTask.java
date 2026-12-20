@@ -54,7 +54,6 @@ public final class ProjectTask {
 
     @Override
     public String toString() {
-        return "ProjectTask{id=" + id + ", title=" + title + ", category=" + category
-                + ", estimatedHours=" + estimatedHours + ", status=" + status + "}";
+        return "ProjectTask{id=" + id + ", title=" + title + ", category=" + category + ", estimatedHours=" + estimatedHours + ", status=" + status + "}";
     }
 }
