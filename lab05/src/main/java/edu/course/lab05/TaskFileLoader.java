@@ -10,12 +10,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
- // Загрузчик задач проекта из текстового файла. utf-8
- // <p>Два вида ошибок обрабатываются по-разному:
- // ошибка источника (файл отсутствует, недоступен, не читается как UTF-8)
- // приводит к {@link DataLoadingException} с сохранённой причиной;</li>
- // ошибка записи состоит из числа, пустого  поля, статуа, числа столбцов, заголовока. Она попадает в LinkedList и не
- // останавливает чтение остальных строк
+
 public class TaskFileLoader {
 
     private static final String SEPARATOR = ";";
@@ -25,8 +20,7 @@ public class TaskFileLoader {
      public LoadResult load(Path path) {
          // обрабатывает корректные объекты и ошибки записей
          // выкидывает ошибку типа DataLoadingException, если файл нельзя прочитать
-
-         Objects.requireNonNull(path, "path");
+        Objects.requireNonNull(path, "path");
         List<ProjectTask> tasks = new ArrayList<>();
         List<ValidationError> errors = new ArrayList<>();
 
@@ -96,8 +90,7 @@ public class TaskFileLoader {
         }
     }
 
-    private static String requireText(String text, String field, int lineNumber,
-                                      List<ValidationError> rowErrors) {
+    private static String requireText(String text, String field, int lineNumber, List<ValidationError> rowErrors) {
         if (text.isEmpty()) {
             rowErrors.add(new ValidationError(lineNumber, field, "must not be empty"));
         }
