@@ -36,8 +36,9 @@ class IssueIdTest {
 
     @Test
     void equalsReturnsFalseForObjectOfOtherType() {
-        assertFalse(new IssueId("PROJ", 42).equals("PROJ-42"));
-        assertFalse(new IssueId("PROJ", 42).equals(42));
+        IssueId isid = new IssueId("PROJ", 42);
+        assertFalse(isid.equals(isid.toString()));
+        assertFalse(isid.equals(isid.getNumber()));
     }
 
     @Test
