@@ -12,7 +12,7 @@ public final class IssueId {
     private final int number;
 
     public IssueId(String projectCode, int number) {
-        Objects.requireNonNull(projectCode, "projectCode");
+        Objects.requireNonNull(projectCode, "projсode");
         if (projectCode.isBlank()) {
             throw new IllegalArgumentException("так низя");
         }
@@ -21,14 +21,6 @@ public final class IssueId {
         }
         this.projectCode = projectCode;
         this.number = number;
-    }
-
-    public String getProjectCode() {
-        return projectCode;
-    }
-
-    public int getNumber() {
-        return number;
     }
 
     @Override

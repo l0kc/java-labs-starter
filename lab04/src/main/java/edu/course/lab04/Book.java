@@ -26,7 +26,7 @@ public final class Book {
         return title;
     }
 
-    //логическое равенство определяется только ISBN: название в equals и hashCode не участвует
+    //логическое равенство определяется только по ISBN: название в equals и hashCode не участвует
     @Override
     public boolean equals(Object o) {
         if (this == o) {

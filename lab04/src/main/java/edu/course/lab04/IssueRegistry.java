@@ -15,8 +15,8 @@ public class IssueRegistry {
         Objects.requireNonNull(task, "task");
         return tasks.put(id, task);
     }
-    //Добавляет задачу или заменяет существующую с равным ключом
-    //возврщает прежнее значение или null, если ключа не было
+    //возврщает добавленную задачу или заменённую существующую с равным ключом
+    //может вернуть null, если поле задачи было пустым
 
     public ProjectTask get(IssueId id) {
         Objects.requireNonNull(id, "id");
@@ -33,7 +33,7 @@ public class IssueRegistry {
         Objects.requireNonNull(id, "id");
         return tasks.containsKey(id);
     }
-
+    // проверяет существование id задачи
     public int size() {
         return tasks.size();
     }

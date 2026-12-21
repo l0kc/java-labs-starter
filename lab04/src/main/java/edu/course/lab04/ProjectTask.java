@@ -19,15 +19,6 @@ public final class ProjectTask {
         this.title = title;
         this.estTime = estTime;
     }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public int getEstTime() {
-        return estTime;
-    }
-
     @Override
     public String toString() {
         return "ProjectTask{title=" + title + ", effort=" + estTime + "}";

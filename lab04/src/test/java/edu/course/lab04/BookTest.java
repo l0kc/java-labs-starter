@@ -10,8 +10,10 @@ import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
+// тесты распределены, по тому что они проверяют
 class BookTest {
 
+    //значение найдено другим экземпляром с тем же ISBN
     @Test
     void valueIsFoundByAnotherInstanceWithSameIsbn() {
         Map<Book, String> shelves = new HashMap<>();
@@ -22,7 +24,7 @@ class BookTest {
 
         assertEquals("A-12", shelves.get(lookup));
     }
-
+    //проверка работы метода equals
     @Test
     void booksWithDifferentIsbnAreNotEqual() {
         Book first = new Book("111", "Книга");
@@ -38,6 +40,7 @@ class BookTest {
 
         assertEquals(first, second);
     }
+
 
     @Test
     void equalBooksHaveEqualHashCodes() {
@@ -64,11 +67,12 @@ class BookTest {
         assertTrue(first.equals(second));
         assertTrue(second.equals(first));
     }
-
+    //при пустых или null isbn или названии, объект создаваться не будет
     @Test
     void blankIsbnAndNullsAreRejected() {
         assertThrows(IllegalArgumentException.class, () -> new Book("  ", "Книга"));
         assertThrows(NullPointerException.class, () -> new Book(null, "Книга"));
         assertThrows(NullPointerException.class, () -> new Book("111", null));
     }
+
 }
