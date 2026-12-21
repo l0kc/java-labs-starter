@@ -36,7 +36,6 @@ public final class BatchProcessor<T, R> {
             for (T input : inputs) {
                 futures.add(executor.submit(() -> function.apply(input)));
             }
-
             // результаты собирает только вызывающий поток, поэтому гонки нет
             List<TaskResult<R>> results = new ArrayList<>();
             for (int i = 0; i < futures.size(); i++) {
@@ -55,7 +54,7 @@ public final class BatchProcessor<T, R> {
             }
             return results;
         } finally {
-            // на завершённые задачи cancel не влияет; executor не закрываем
+            // на завершённые задачи cancel не влияет; executor закрывать нельзя
             futures.forEach(future -> future.cancel(true));
         }
     }
