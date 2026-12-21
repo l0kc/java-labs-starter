@@ -34,7 +34,6 @@ class HashMapExperimentsTest {
     }
 
     //изменяемый id
-    //из
     private static final class MutableKey {
         private int id;
 

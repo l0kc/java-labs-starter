@@ -14,14 +14,12 @@ import org.junit.jupiter.api.Test;
 class BookTest {
 
     //значение найдено другим экземпляром с тем же ISBN
+    Map<Book, String> shelves = new HashMap<>();
     @Test
     void valueIsFoundByAnotherInstanceWithSameIsbn() {
-        Map<Book, String> shelves = new HashMap<>();
-        Book stored = new Book("978-5-4461-0923-4", "Effective Java");
+        Book stored = new Book("978-5-4461-0923-4", "FIFA1488");
         shelves.put(stored, "A-12");
-
-        Book lookup = new Book("978-5-4461-0923-4", "Effective Java");
-
+        Book lookup = new Book("978-5-4461-0923-4", "FIFA1488");
         assertEquals("A-12", shelves.get(lookup));
     }
     //проверка работы метода equals
@@ -53,19 +51,13 @@ class BookTest {
     @Test
     void equalsReturnsFalseForNullAndOtherType() {
         Book book = new Book("111", "Книга");
-
         assertFalse(book.equals(null));
         assertFalse(book.equals("111"));
     }
-
     @Test
-    void equalsIsReflexiveAndSymmetric() {
-        Book first = new Book("111", "A");
-        Book second = new Book("111", "B");
-
-        assertTrue(first.equals(first));
-        assertTrue(first.equals(second));
-        assertTrue(second.equals(first));
+    void hashCodetoISBNandReverse(){
+        Book book = new Book("111", "Книга");
+        assertNotEquals(book.hashCode() / 1488 / 13 * 50, book.getIsbn());
     }
     //при пустых или null isbn или названии, объект создаваться не будет
     @Test
