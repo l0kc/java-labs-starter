@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 
- // Учебный стек на основе ArrayList. врехний эл-нт стека - последний элемент списка,
- // поэтому все операции не сдвигают остальные элементы.
+ //стек на основе ArrayList. врехний эл-нт стека - последний элемент списка
+ //все операции не сдвигают остальные элементы
 public final class Stack<T> {
 
     private final List<T> items = new ArrayList<>();
