@@ -2,7 +2,7 @@ package edu.course.lab08;
 
 import java.util.Objects;
 
-/** Результат одного элемента входного списка. */
+//результат одного элемента входного списка
 public final class TaskResult<R> {
     private final int index;
     private final R value;
