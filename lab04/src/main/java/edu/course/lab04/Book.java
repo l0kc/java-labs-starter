@@ -2,10 +2,7 @@ package edu.course.lab04;
 
 import java.util.Objects;
 
-/**
- * Книга. Неизменяемый класс.
- * Логическое равенство определяется только ISBN: название в equals и hashCode не участвует.
- */
+
 public final class Book {
 
     private final String isbn;
@@ -29,6 +26,7 @@ public final class Book {
         return title;
     }
 
+    //логическое равенство определяется только ISBN: название в equals и hashCode не участвует
     @Override
     public boolean equals(Object o) {
         if (this == o) {

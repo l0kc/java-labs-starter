@@ -2,11 +2,10 @@ package edu.course.lab04;
 
 import java.util.Objects;
 
-/**
- * Идентификатор задачи: код проекта и номер. Неизменяемый класс, пригоден как ключ HashMap.
- * Логическое равенство определяют ОБА поля: projectCode и number.
- * Те же два поля используются в equals и в hashCode.
- */
+
+//идентификатор задачи: код проекта и номер пригоден как ключ HashMap
+//логическое равенство определяют ОБА поля: projectCode и number
+//те же два поля используются в equals и в hashCode
 public final class IssueId {
 
     private final String projectCode;
@@ -15,10 +14,10 @@ public final class IssueId {
     public IssueId(String projectCode, int number) {
         Objects.requireNonNull(projectCode, "projectCode");
         if (projectCode.isBlank()) {
-            throw new IllegalArgumentException("Код проекта не может быть пустым");
+            throw new IllegalArgumentException("так низя");
         }
         if (number < 1) {
-            throw new IllegalArgumentException("Номер задачи должен быть положительным: " + number);
+            throw new IllegalArgumentException("номер задачи > 0 должен быть");
         }
         this.projectCode = projectCode;
         this.number = number;
@@ -51,6 +50,6 @@ public final class IssueId {
 
     @Override
     public String toString() {
-        return projectCode + "-" + number;
+        return projectCode + ":" + number;
     }
 }
