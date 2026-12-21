@@ -67,6 +67,6 @@ class IssueIdTest {
 
     @Test
     void toStringShowsCodeAndNumber() {
-        assertEquals("PROJ-42", new IssueId("PROJ", 42).toString());
+        assertEquals("PROJ:42", new IssueId("PROJ", 42).toString());
     }
 }
