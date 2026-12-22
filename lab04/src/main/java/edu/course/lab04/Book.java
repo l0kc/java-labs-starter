@@ -22,9 +22,6 @@ public final class Book {
         return isbn;
     }
 
-    public String getTitle() {
-        return title;
-    }
 
     //логическое равенство; определяется только по ISBN
     @Override
