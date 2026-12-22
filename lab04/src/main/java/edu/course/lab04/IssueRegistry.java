@@ -16,13 +16,11 @@ public class IssueRegistry {
     }
     //возврщает добавленную задачу или заменённую существующую с равным ключом
     //может вернуть null, если поле задачи было пустым
-
     public ProjectTask get(IssueId id) {
         Objects.requireNonNull(id, "ID");
         return tasks.get(id);
     }
     //возвращает id задачи или null, если ключа
-
     public ProjectTask remove(IssueId id) {
         Objects.requireNonNull(id, "ID");
         return tasks.remove(id);
