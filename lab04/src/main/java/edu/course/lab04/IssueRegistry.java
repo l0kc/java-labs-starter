@@ -18,18 +18,18 @@ public class IssueRegistry {
     //может вернуть null, если поле задачи было пустым
 
     public ProjectTask get(IssueId id) {
-        Objects.requireNonNull(id, "id");
+        Objects.requireNonNull(id, "ID");
         return tasks.get(id);
     }
     //возвращает id задачи или null, если ключа
 
     public ProjectTask remove(IssueId id) {
-        Objects.requireNonNull(id, "id");
+        Objects.requireNonNull(id, "ID");
         return tasks.remove(id);
     }
     //возвращает удалённую задачу или null,если такого id не было
     public boolean containsKey(IssueId id) {
-        Objects.requireNonNull(id, "id");
+        Objects.requireNonNull(id, "ID");
         return tasks.containsKey(id);
     }
     // проверяет существование id задачи
