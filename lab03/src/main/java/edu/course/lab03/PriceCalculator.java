@@ -11,5 +11,9 @@ public class PriceCalculator{
     public double finalPrice(double price) {
         return policy.apply(price);
     }
+    public DiscountPolicy set(DiscountPolicy pol){
+        policy = pol;
+        return  pol;
+    }
 }
 //хранит в себе политику
