@@ -9,12 +9,12 @@ public final class ProjectTask {
     private final int estTime;
 
     public ProjectTask(String title, int estTime) {
-        Objects.requireNonNull(title, "title");
+        Objects.requireNonNull(title);
         if (title.isBlank()) {
-            throw new IllegalArgumentException("Название задачи не может быть пустым");
+            throw new IllegalArgumentException("Назови задачу");
         }
         if (estTime < 0) {
-            throw new IllegalArgumentException("Трудоёмкость не может быть отрицательной: " + estTime);
+            throw new IllegalArgumentException("Вчера работаем?");
         }
         this.title = title;
         this.estTime = estTime;

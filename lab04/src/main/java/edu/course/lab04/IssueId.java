@@ -3,7 +3,7 @@ package edu.course.lab04;
 import java.util.Objects;
 
 
-//идентификатор задачи: код проекта и номер пригоден как ключ HashMap
+//идентификатор проблемы: код проекта и номер используетс как ключ HashMap
 //логическое равенство определяют ОБА поля: projectCode и number
 //те же два поля используются в equals и в hashCode
 public final class IssueId {
@@ -12,7 +12,7 @@ public final class IssueId {
     private final int number;
 
     public IssueId(String projectCode, int number) {
-        Objects.requireNonNull(projectCode, "projсode");
+        Objects.requireNonNull(projectCode);
         if (projectCode.isBlank()) {
             throw new IllegalArgumentException("так низя");
         }

@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-//реестр задач, содержащий не наследуемый HashMap
+//реестр проблем, содержащий HashMap
 public class IssueRegistry {
 
     private final Map<IssueId, ProjectTask> tasks = new HashMap<>();
