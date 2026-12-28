@@ -11,10 +11,11 @@ import org.junit.jupiter.api.Test;
 class IssueIdTest {
 
     @Test
-    void idsWithSameNumberfieldAreEqualAndHaveSameHashCode() {
+    void idsWithSameFieldsAreEqualAndHaveSameHashCode() {
         IssueId first = new IssueId("PROJ", 42);
-        IssueId second = new IssueId("PRO", 42);
+        IssueId second = new IssueId("PROJ", 42);
 
+        assertEquals(first, second);
         assertEquals(first.hashCode(), second.hashCode());
     }
 
