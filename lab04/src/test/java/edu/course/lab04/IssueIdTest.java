@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 class IssueIdTest {
-
+    IssueId uniID = new IssueId("PROJ", 42);
     @Test
     void idsWithSameFieldsAreEqualAndHaveSameHashCode() {
         IssueId first = new IssueId("PROJ", 42);
@@ -21,24 +21,23 @@ class IssueIdTest {
 
     @Test
     void differentProjectCodeMakesIdsDifferent() {
-        assertNotEquals(new IssueId("PROJ", 42), new IssueId("OTHER", 42));
+        assertNotEquals(uniID, new IssueId("OTHER", 42));
     }
 
     @Test
     void differentNumberMakesIdsDifferent() {
-        assertNotEquals(new IssueId("PROJ", 42), new IssueId("PROJ", 43));
+        assertNotEquals(uniID, new IssueId("PROJ", 43));
     }
 
     @Test
     void equalsReturnsFalseForNull() {
-        assertFalse(new IssueId("PROJ", 42).equals(null));
+        assertFalse(uniID.equals(null));
     }
 
     @Test
     void equalsReturnsFalseForObjectOfOtherType() {
-        IssueId isid = new IssueId("PROJ", 42);
-        assertFalse(isid.equals(isid.toString()));
-        assertFalse(isid.equals(isid.getNumber()));
+        assertFalse(uniID.equals(uniID.toString()));
+        assertFalse(uniID.equals(uniID.getNumber()));
     }
 
     @Test
@@ -47,15 +46,14 @@ class IssueIdTest {
         IssueId b = new IssueId("PROJ", 1);
         IssueId c = new IssueId("PROJ", 1);
 
-        assertTrue(a.equals(a));
-        assertTrue(a.equals(b) && b.equals(a));
-        assertTrue(a.equals(b) && b.equals(c) && a.equals(c));
+        assertTrue(a.equals(a)); // a=a
+        assertTrue(a.equals(b) && b.equals(a)); //a=b и b=a
+        assertTrue(a.equals(b) && b.equals(c) && a.equals(c)); // a=b=c => a=c
     }
 
     @Test
     void hashCodeIsStableBetweenCalls() {
-        IssueId id = new IssueId("PROJ", 42);
-        assertEquals(id.hashCode(), id.hashCode());
+        assertEquals(uniID.hashCode(), uniID.hashCode());
     }
 
     @Test
@@ -68,6 +66,6 @@ class IssueIdTest {
 
     @Test
     void toStringShowsCodeAndNumber() {
-        assertEquals("PROJ:42", new IssueId("PROJ", 42).toString());
+        assertEquals("PROJ:42",uniID.toString());
     }
 }
