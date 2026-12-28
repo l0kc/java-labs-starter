@@ -1,7 +1,6 @@
 package edu.course.lab04;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -21,23 +20,23 @@ class IssueIdTest {
 
     @Test
     void differentProjectCodeMakesIdsDifferent() {
-        assertNotEquals(uniID, new IssueId("OTHER", 42));
+        assertNotEquals(new IssueId("OTHER", 42), uniID);
     }
 
     @Test
     void differentNumberMakesIdsDifferent() {
-        assertNotEquals(uniID, new IssueId("PROJ", 43));
+        assertNotEquals(new IssueId("PROJ", 43), uniID);
     }
 
     @Test
     void equalsReturnsFalseForNull() {
-        assertFalse(uniID.equals(null));
+        assertNotEquals(null, uniID);
     }
 
     @Test
     void equalsReturnsFalseForObjectOfOtherType() {
-        assertFalse(uniID.equals(uniID.toString()));
-        assertFalse(uniID.equals(uniID.getNumber()));
+        assertNotEquals(uniID, uniID.toString());
+        assertNotEquals(uniID, uniID.getNumber());
     }
 
     @Test
@@ -46,7 +45,7 @@ class IssueIdTest {
         IssueId b = new IssueId("PROJ", 1);
         IssueId c = new IssueId("PROJ", 1);
 
-        assertTrue(a.equals(a)); // a=a
+        assertEquals(a, a); // a=a
         assertTrue(a.equals(b) && b.equals(a)); //a=b и b=a
         assertTrue(a.equals(b) && b.equals(c) && a.equals(c)); // a=b=c => a=c
     }
